@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salman Alswaider Portfolio</title>
+<meta name="claude:search" content="A dark, code-editor styled personal portfolio website for an information system security graduate. Visitors read the about section and education timeline, browse security, cloud, database and machine learning projects shown as editor windows, read skills written as a Python file, and copy contact details from a terminal panel. Looks like a developer or hacker portfolio with drifting code symbols and a typed name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a security graduate's personal site, dark and technical, read by recruiters
+   IDEA   a security analyst's workstation: shell paths for navigation, editor windows for projects, a terminal for contact
+   PICTURE the detector pipeline drawn inside an editor window, plus drifting code symbols behind the hero
+   COLOUR near-black ground, light ink, green #3ddc97 to cyan #38bdf8 accent, red for malicious
+   TYPE   Inter 800 for titles, Inter text, JetBrains Mono for code, paths and commands
+   LAYOUT centred hero over a symbol field; sections in one 1180px column; phone: stacked, editors full width */
+:root{color-scheme:dark;--bg:#0a0c10;--bg2:#10141b;--ed:#0f1319;--edh:#161b23;--line:#232a35;--ink:#e8edf3;--mut:#93a0b0;--g:#3ddc97;--c:#38bdf8;--r:#ff6b6b;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+.sub{color:var(--mut);margin:10px 0 32px;max-width:60ch}
+.mono{font-family:var(--mono)}
+.grad{background:linear-gradient(90deg,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,12,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{font:700 16px var(--mono);text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;color:var(--g)}
+.nl{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nl a{font:14px var(--mono);color:var(--mut);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nl a:hover,.nl a.on{color:var(--ink);border-color:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--edh);color:var(--ink);cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--g),var(--c));color:#06210f;border:0}
+.btn.cmd{font:500 14px var(--mono)}
+.btn.cmd b{color:var(--g);font-weight:500}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,.chip:focus-visible,.copy:focus-visible,.tabs button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.todo{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.12)}
+.hero{position:relative;overflow:hidden;text-align:center;padding-block:clamp(64px,11vw,140px) clamp(48px,7vw,90px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:40%;width:min(900px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(56,189,248,.13),rgba(61,220,151,.05) 40%,transparent 68%);pointer-events:none}
+.hero .wrap{position:relative}
+.ph{width:128px;height:128px;margin:0 auto 26px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--g),var(--c))}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff}
+.hero h1{font-size:clamp(36px,6vw,68px);font-weight:800;min-height:1.1em}
+.cur{display:inline-block;width:.08em;height:.9em;background:var(--g);margin-left:6px;vertical-align:-.08em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.role{font:500 clamp(17px,2vw,21px) var(--mono);color:var(--ink);margin:18px 0 8px}
+.loc{color:var(--mut);font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.lead{max-width:62ch;margin:18px auto 30px;color:var(--mut);font-size:17px}
+.hb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:clamp(40px,6vw,72px) auto 0;max-width:900px}
+.stats div{background:rgba(16,20,27,.9);padding:18px 10px}
+.stats b{display:block;font:800 clamp(26px,3.4vw,36px) Inter,sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.about p{color:#c9d2dc;font-size:17px;margin:0 0 16px;max-width:62ch}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g),var(--c),transparent)}
+.ti{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.ti::before{content:"";position:absolute;left:-27px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.ti .k{font:12.5px var(--mono);color:var(--g)}
+.ti h3{font-size:18px;margin:6px 0 4px}
+.ti p{font-size:15px;color:var(--mut);margin:0}
+.ed{background:var(--ed);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--edh);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.fname{font:13px var(--mono);color:var(--mut);margin:0 auto}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:6px 14px;font:12px var(--mono);color:var(--mut);background:var(--edh);border-top:1px solid var(--line)}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:14px/1.75 var(--mono);padding:14px 0}
+.ln{color:#4b5563;text-align:right;padding:0 14px;user-select:none}
+.src{padding-right:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.src{min-height:1.75em}
+.vr{color:#82aaff}.st{color:#c3e88d}.cm{color:#637083}.pn{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:13px var(--mono);cursor:pointer}
+.chip[aria-pressed=true]{color:#06210f;background:var(--g);border-color:var(--g)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.pc{display:flex;flex-direction:column}
+.pc .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc .k{font:12.5px var(--mono);color:var(--g)}
+.pc h3{font-size:19px}
+.pc ul{margin:0;padding-left:18px;color:#c9d2dc;font-size:15px}
+.pc li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:12.5px var(--mono);padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--c);background:rgba(56,189,248,.06)}
+.flag{grid-column:1/-1}
+.flag .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.flag .split>div:first-child{border-right:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:0 10px;background:var(--edh);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:13px var(--mono);color:var(--mut);background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g)}
+.pane{padding:18px}
+.pipe{display:grid;gap:10px}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font:13px var(--mono);padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);overflow-wrap:anywhere;transition:border-color .3s,background .3s}
+.rq.on{border-color:var(--c);background:rgba(56,189,248,.07)}
+.v{font:700 11.5px Inter,sans-serif;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.v.n{background:rgba(61,220,151,.15);color:var(--g)}
+.v.m{background:rgba(255,107,107,.15);color:var(--r)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:12.5px var(--mono);color:var(--mut);margin-top:14px}
+.flow span{padding:5px 9px;border:1px dashed var(--line);border-radius:6px;color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font:13px var(--mono)}
+.tbl th{text-align:left;color:var(--mut);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut)}
+.site{font:13px var(--mono);color:var(--c);text-decoration:none;align-self:flex-start}
+.gal{display:flex;flex-direction:column;background:var(--bg)}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block;aspect-ratio:1100/625;object-fit:cover;object-position:top}
+.gal.one .shots{flex:1;background:#f4f4f4;align-items:center}
+.gal.one img{aspect-ratio:auto;height:100%;object-fit:contain}
+.gnav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.split.web{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.more{margin-top:28px}
+.more summary{cursor:pointer;font:14px var(--mono);color:var(--mut);min-height:44px;display:flex;align-items:center}
+.more ul{columns:2 260px;color:#c9d2dc;padding-left:18px;font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.cert{border:1px dashed var(--line);border-radius:12px;padding:20px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:var(--mut)}
+.cert.real{border:1px solid var(--g);background:rgba(61,220,151,.05);color:var(--ink)}
+.cert b{font-size:16px}
+.badge{align-self:flex-start;font:12px var(--mono);color:#06210f;background:var(--g);padding:3px 8px;border-radius:5px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.term{font:14.5px/1.9 var(--mono);padding:18px}
+.term .p{color:var(--g)}
+.term .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.term a{color:var(--c);text-decoration:none;overflow-wrap:anywhere}
+.copy{min-height:36px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--edh);color:var(--mut);font:12.5px var(--mono);cursor:pointer}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.about,.cgrid,.flag .split{grid-template-columns:minmax(0,1fr)}.split.web{grid-template-columns:minmax(0,1fr)}.flag .split>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nl{width:100%}.code{font-size:12.5px}.hb .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.rq{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i>~/</i>salman<i>$</i></a>
+ <div class="nl" id="nl"><a href="#about">./about</a><a href="#projects">./projects</a><a href="#skills">./skills</a><a href="#certs">./certs</a><a href="#contact">./contact</a></div>
+ <a class="btn pri" href="#" data-todo style="min-height:38px">Download CV <span class="todo">link to add</span></a>
+</div></nav>
+
+<header class="hero" id="top">
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="ph"><img src="photo.jpg" alt="Portrait of Salman Alswaider"></div>
+  <h1><span class="grad" id="typed">Salman Alswaider</span><span class="cur"></span></h1>
+  <div class="role">Information System Security Graduate</div>
+  <div class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Dammam, Saudi Arabia</div>
+  <p class="lead">IT graduate from Asia Pacific University, Malaysia, with a dual degree from De Montfort University, UK. I work across penetration testing, AWS cloud, database security and machine learning for detecting web attacks.</p>
+  <div class="hb">
+   <a class="btn cmd" href="#projects"><b>$</b> ls ./projects</a>
+   <a class="btn cmd" href="#contact"><b>$</b> cat contact.txt</a>
+   <a class="btn" href="#" data-todo>GitHub <span class="todo">link to add</span></a>
+   <a class="btn" href="#" data-todo>LinkedIn <span class="todo">link to add</span></a>
+  </div>
+  <div class="stats">
+   <div><b class="grad">50+</b><span>Freelance clients</span></div>
+   <div><b class="grad">1 yr</b><span>Freelancing</span></div>
+   <div><b class="grad">10</b><span>Featured projects</span></div>
+   <div><b class="grad">2</b><span>Universities, one dual degree</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about"><div class="wrap">
+ <h2>About me</h2>
+ <p class="sub">My background and what I want to do next.</p>
+ <div class="about">
+  <div>
+   <p>I am an Information Technology graduate from Asia Pacific University (APU) in Malaysia, awarded as a dual degree with De Montfort University in the United Kingdom, specialising in Information System Security.</p>
+   <p>My coursework was hands-on: attacking deliberately vulnerable systems and reporting the fixes, hardening web applications, styling a live Arabic online store, designing highly available AWS setups, adding integrity and auditing controls to databases, and using machine learning to spot attacks in web traffic.</p>
+   <p>I also worked for a year as a freelancer, serving more than 50 clients with web design, HTML, CSS, JavaScript, Python and database work. I also build automation in my own time, such as an AI pipeline that writes, fact-checks and renders short videos.</p>
+   <p>I am based in Dammam and looking for an entry-level or graduate role in cybersecurity, cloud, or AI and IoT solutions.</p>
+  </div>
+  <div class="tl">
+   <div class="ti"><div class="k">education</div><h3>BSc (Hons) Information Technology, Information System Security</h3><p>Asia Pacific University (APU), Malaysia. Dual degree with De Montfort University (DMU), United Kingdom.</p></div>
+   <div class="ti"><div class="k">freelance, 1 year</div><h3>Freelance web developer</h3><p>Web design, HTML, CSS, JavaScript, Python and databases for 50+ clients, including the CSS styling for Manafiz Sweets, an online store in Dammam.</p></div>
+   <div class="ti"><div class="k">final year project</div><h3>ML-Based Web Attack Detection System</h3><p>Flask, machine learning and an SQL log dashboard.</p></div>
+   <div class="ti"><div class="k">in progress</div><h3>eCPPT certification</h3><p>Preparing for INE Security's Certified Professional Penetration Tester exam.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="projects" style="background:var(--bg2)"><div class="wrap">
+ <h2>Featured projects</h2>
+ <p class="sub">Freelance client work, automation, and security, cloud, data and management projects from my degree.</p>
+ <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+ <div class="pgrid" id="grid"></div>
+ <details class="more">
+  <summary>$ ls ./more-coursework</summary>
+  <ul>
+   <li>Ethical Hacking and Incident Response</li><li>Security and Forensics Investigation</li><li>Network and Wireless Technology: WLAN Security</li><li>Mobile and Wireless Technology: WLAN Design Project</li><li>Network configuration using Cisco Packet Tracer</li><li>Linux Server Setup and Configuration</li><li>Database Management: Train Reservation System</li><li>Java Restaurant Management System</li><li>Python-Based Bank System</li><li>Human Computer Interaction: Gym Website Prototype</li>
+  </ul>
+ </details>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skills and tools</h2>
+ <p class="sub">The languages, platforms and security tools I have used in my projects.</p>
+ <div class="ed">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="fname">skills.py</div></div>
+  <div class="code" id="skc"></div>
+  <div class="foot"><span>Python</span><span>UTF-8</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="certs" style="background:var(--bg2)"><div class="wrap">
+ <h2>Certificates</h2>
+ <p class="sub">Empty slots are placeholders until more certificates are added.</p>
+ <div class="certs">
+  <div class="cert real"><span class="badge">in preparation</span><b>eCPPT: Certified Professional Penetration Tester</b><span style="color:var(--mut)">INE Security</span></div>
+  <div class="cert"><b>Certificate name</b><span>Issuer and year to add</span></div>
+  <div class="cert"><b>Certificate name</b><span>Issuer and year to add</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap cgrid">
+ <div>
+  <h2>Let's work together</h2>
+  <p class="sub">Open to entry-level and graduate roles in cybersecurity, cloud and AI. Email or phone is the quickest way to reach me.</p>
+  <div class="hb" style="justify-content:flex-start">
+   <a class="btn pri" href="mailto:salman-d-332-4@hotmail.com">Email me</a>
+   <a class="btn" href="#" data-todo>LinkedIn <span class="todo">link to add</span></a>
+  </div>
+ </div>
+ <div class="ed">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="fname">bash: ~/contact</div></div>
+  <div class="term">
+   <div><span class="p">$</span> cat contact.txt</div>
+   <div class="row"><a href="mailto:salman-d-332-4@hotmail.com">salman-d-332-4@hotmail.com</a><button class="copy" data-copy="salman-d-332-4@hotmail.com">copy</button></div>
+   <div class="row"><a href="tel:+966537087963">+966 53 708 7963</a><button class="copy" data-copy="+966537087963">copy</button></div>
+   <div>Dammam, Saudi Arabia</div>
+   <div><span class="p">$</span> <span class="cur" style="height:1em"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap">
+ <span class="mono">© 2026 Salman Saleh Ali Alswaider</span>
+ <span>Demo version. Items marked "link to add" are placeholders.</span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const typed=document.getElementById('typed');
+const full=typed.textContent;
+if(!still){typed.textContent='';let i=0;const t=setInterval(()=>{typed.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(t)},85)}
+
+const cv=document.getElementById('fx');const cx=cv.getContext('2d');
+const glyphs=['{','}','<','>','/','0','1',';','$','#','*','"'];
+let W=0,H=0,pts=[];
+const drawFx=()=>{cx.clearRect(0,0,W,H);cx.font='12px JetBrains Mono, monospace';for(const p of pts){cx.fillStyle=p.c?`rgba(61,220,151,${p.a})`:`rgba(147,160,176,${p.a})`;cx.fillText(p.g,p.x,p.y)}};
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ pts=Array.from({length:Math.round(W*H/9000)},()=>({x:rnd()*W,y:rnd()*H,g:glyphs[Math.floor(rnd()*glyphs.length)],v:.15+rnd()*.35,a:.12+rnd()*.35,c:rnd()<.2}));drawFx()};
+const fxRo=new ResizeObserver(size);fxRo.observe(cv);
+if(!still){const step=()=>{for(const p of pts){p.y-=p.v;if(p.y<-10){p.y=H+10}}drawFx();requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+const projects=[
+ {t:"ML-Based Web Attack Detection System with Log Dashboard",f:"detector.py",k:"final year project",c:["Security","Data and ML"],flag:true,
+  d:["Flask web app that uses a machine-learning model to classify incoming web requests as normal or malicious.","Every detection is logged to an SQL database.","A dashboard lets you search, filter and review the attack logs."],
+  s:["Python","Flask","Machine Learning","SQL","Web Security"]},
+ {t:"Manafiz Sweets: Online Store Styling",f:"style.css",k:"freelance client work, Dammam",c:["Web"],url:"https://manafiz.sa",gal:[1,2,4,5,6,7].map(n=>"img/manafiz-"+n+".webp"),gn:"Screenshots of the live store",
+  d:["Did the CSS styling for Manafiz Sweets, an Arabic online store for sweets, drinks and snacks based in Dammam.","Styled the right-to-left storefront: hero, category cards, offers banner, product cards with hover actions, customer reviews, newsletter and footer.","Built a consistent purple and pink gradient look across every section."],
+  s:["CSS","Arabic RTL layout","E-commerce UI","Front-end"]},
+ {t:"AI Content Automation Pipeline",f:"make_video.sh",k:"personal project, automation",c:["Automation","Data and ML"],gal:["img/pipeline-make.webp"],gn:"The Make.com scenario that writes, checks and voices each script",
+  d:["Make.com scenario: Claude (through OpenRouter) writes a short fact script with topic rotation and a fixed claim-first structure, then DeepSeek with web search fact-checks and corrects it.","A text-to-speech step records the voiceover, a data store keeps past topics, and the files are saved to Google Drive.","Mac renderer in Bash and ffmpeg: finds Pexels stock footage, rejects dark clips with a brightness check, uses Gemini vision to check two frames per clip against the subject, cuts between several clips and adds a hook title and Whisper captions.","Quality gates refuse to render when fewer than 3 clips pass or the voiceover is under 8 seconds, and a cap on candidate clips limits API cost per video."],
+  s:["Make.com","OpenRouter","Claude","DeepSeek","Gemini vision","Bash","ffmpeg","Whisper"]},
+ {t:"Penetration Testing: Metasploitable 2 and DVWA",f:"pentest.md",k:"security assessment",c:["Security"],
+  d:["Scanned and exploited deliberately vulnerable targets in a lab.","Reported each finding with its risk and the fix needed."],
+  s:["Kali Linux","Nmap","Nessus","Nikto","Metasploit"]},
+ {t:"AWS Migration with High Availability",f:"aws-ha.yaml",k:"cloud infrastructure",c:["Cloud"],
+  d:["Designed a highly available AWS setup for migrating an application.","Load balancing, auto scaling across availability zones, a managed database and monitoring."],
+  s:["EC2","ALB","Auto Scaling","RDS","CloudWatch"]},
+ {t:"ReliefLink: Serverless Disaster Relief App on AWS",f:"relieflink.js",k:"cloud application, team project",c:["Cloud"],
+  d:["Serverless web app for coordinating disaster relief.","My part: the admin side and an audit export Lambda function."],
+  s:["AWS Lambda","API Gateway","S3","Serverless"]},
+ {t:"SmartBank: SQL Server Database Security",f:"smartbank.sql",k:"database security",c:["Security","Data and ML"],
+  d:["Built integrity and auditing controls for a banking database.","Verified the controls with a 23 case test plan."],
+  s:["SQL Server","Auditing","Triggers","Stored procedures"]},
+ {t:"Wireless Security: Evil Twin Attack and 802.11w Defence",f:"evil-twin.conf",k:"wireless security",c:["Security"],
+  d:["Simulated an Evil Twin access point attack in a lab.","Defended the network with 802.11w Protected Management Frames."],
+  s:["hostapd","802.11w PMF","WPA2/WPA3"]},
+ {t:"Secure Web Application Hardening",f:"server.js",k:"application security",c:["Security"],
+  d:["Hardened a Node.js, Express and MySQL web application.","Added password hashing, rate limiting and session security."],
+  s:["Node.js","Express","MySQL","bcrypt"]},
+ {t:"AI and IoT Agriculture Robot Awareness Campaign",f:"campaign.md",k:"project management, group project",c:["Management"],
+  d:["Project manager for an awareness campaign on an AI and IoT autonomous agriculture robot (UN SDG 9.4).","Ran a webinar with an expert speaker and an Instagram campaign.","Owned the WBS, schedule, RACI, risk register, issue log and change requests."],
+  s:["Project Management","WBS","RACI","Risk management"]}
+];
+const samples=[["GET /products?page=2","n"],["GET /search?q=' OR '1'='1","m"],["POST /login","n"],["GET /?q=<script>alert(1)<\/script>","m"]];
+const vb=v=>`<span class="v ${v}">${v==='m'?'malicious':'normal'}</span>`;
+const panes={
+ live:`<div class="pipe" id="pipe">${samples.map(([r,v])=>`<div class="rq"><span>${esc(r)}</span>${vb(v)}</div>`).join('')}</div>
+  <div class="flow"><span>request</span>→<span>Flask + ML model</span>→<span>verdict</span>→<span>SQL log</span>→<span>dashboard</span></div>
+  <p class="note" style="margin:10px 0 0">Illustration with sample requests, not real results.</p>`,
+ logs:`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>path</th><th>verdict</th></tr></thead><tbody>${samples.map(([r,v],i)=>`<tr><td>${i+1}</td><td>${esc(r.split('?')[0])}</td><td>${vb(v)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin:10px 0 0">Illustration of the dashboard log view with sample rows.</p>`
+};
+const cats=["All","Security","Web","Automation","Cloud","Data and ML","Management"];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+let cur="All",tab="live",hl=0;
+try{const s=localStorage.getItem('pf-filter');if(cats.includes(s))cur=s}catch(e){}
+const bar=f=>`<div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="fname">${esc(f)}</div></div>`;
+const info=p=>`<div class="body"><div class="k">// ${esc(p.k)}</div><h3>${esc(p.t)}</h3><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.url?`<a class="site" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace('https://',''))} ↗</a>`:''}<div class="tags">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`;
+const gal=p=>`<div class="gal${p.gal.length>1?'':' one'}"><div class="shots" tabindex="0" aria-label="Screenshots of ${esc(p.t)}">${p.gal.map((src,i)=>`<img src="${esc(src)}" alt="${esc(p.t)} screenshot ${i+1} of ${p.gal.length}" loading="lazy">`).join('')}</div><div class="gnav">${p.gal.length>1?'<button class="copy" data-g="-1" aria-label="Previous screenshot">← prev</button>':''}<span class="note">${esc(p.gn)}</span>${p.gal.length>1?'<button class="copy" data-g="1" aria-label="Next screenshot">next →</button>':''}</div></div>`;
+const render=()=>{
+ chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c==='All'?'all':c.toLowerCase())}</button>`).join('');
+ grid.innerHTML=projects.filter(p=>cur==="All"||p.c.includes(cur)).map(p=>p.flag?
+  `<article class="ed pc flag">${bar(p.f)}<div class="split"><div>${info(p)}</div><div><div class="tabs" role="tablist"><button role="tab" data-t="live" aria-selected="${tab==='live'}">how_it_works</button><button role="tab" data-t="logs" aria-selected="${tab==='logs'}">dashboard.sql</button></div><div class="pane">${panes[tab]}</div></div></div></article>`:
+  p.gal?`<article class="ed pc flag">${bar(p.f)}<div class="split web"><div>${info(p)}</div>${gal(p)}</div></article>`:
+  `<article class="ed pc">${bar(p.f)}${info(p)}</article>`).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('pf-filter',cur)}catch(err){}render()});
+grid.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){const sh=g.closest('.gal').querySelector('.shots');sh.scrollBy({left:sh.clientWidth*(+g.dataset.g),behavior:still?'auto':'smooth'});return}const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;render()});
+render();
+if(!still){setInterval(()=>{const rows=document.querySelectorAll('#pipe .rq');rows.forEach((r,i)=>r.classList.toggle('on',i===hl%rows.length));hl++},1400)}
+
+const skills=[
+ ["languages",["Python","JavaScript (Node.js, Express)","Java","C","R"]],
+ ["front_end",["Web design","HTML","CSS","JavaScript","Arabic RTL layouts","E-commerce UI styling"]],
+ ["automation",["Make.com","OpenRouter APIs","Bash","ffmpeg","Gemini vision","Whisper"]],
+ ["web_and_ai",["Flask","Machine Learning","bcrypt","Rate limiting","Session security"]],
+ ["cloud_aws",["EC2","Elastic Beanstalk","RDS","Lambda","S3","API Gateway","EventBridge","SQS","SNS","CloudWatch","Auto Scaling","ALB"]],
+ ["databases",["MySQL","PostgreSQL","SQL Server (auditing, triggers, stored procedures)"]],
+ ["pentest",["Kali Linux","Metasploit","Nmap","Nessus","Nikto","Gobuster","Hydra","John the Ripper"]],
+ ["network_wireless",["Cisco Packet Tracer","VLANs","VPNs","IDS/IPS","hostapd","802.11w PMF","WPA2/WPA3"]],
+ ["forensics_tools",["FTK Imager","Autopsy","Volatility3","Ekahau","Adobe XD"]],
+ ["project_mgmt",["WBS","Scheduling","RACI","Risk and issue logs","Change control"]]
+];
+const lines=['<span class="cm"># skills.py: tools I have used in coursework and projects</span>',''].concat(skills.map(([k,v])=>`<span class="vr">${esc(k)}</span> <span class="pn">= [</span>${v.map(x=>`<span class="st">"${esc(x)}"</span>`).join('<span class="pn">, </span>')}<span class="pn">]</span>`));
+document.getElementById('skc').innerHTML=lines.map((l,i)=>`<div class="ln">${i+1}</div><div class="src">${l}</div>`).join('');
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-todo]');
+ if(t){e.preventDefault();const g=t.querySelector('.todo');if(g){const o=g.textContent;g.textContent='not added yet';setTimeout(()=>g.textContent=o,1600)}return}
+ const c=e.target.closest('.copy');
+ if(c){const o=c.textContent;navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent='copied'},()=>{c.textContent='select to copy'}).finally(()=>setTimeout(()=>c.textContent=o,1600))}
+});
+
+const nlinks=[...document.querySelectorAll('#nl a')];
+const io=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){nlinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
