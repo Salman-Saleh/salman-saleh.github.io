@@ -146,7 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <nav><div class="wrap">
  <a class="logo" href="#top"><i>~/</i>salman<i>$</i></a>
  <div class="nl" id="nl"><a href="#about">./about</a><a href="#projects">./projects</a><a href="#skills">./skills</a><a href="#certs">./certs</a><a href="#contact">./contact</a></div>
- <a class="btn pri" href="Salman_Alswaider_CV.pdf" download="Salman_Alswaider_CV.pdf" target="_blank" rel="noopener" style="min-height:38px">Download CV</a>
+ <a class="btn pri" href="Salman_Saleh_CV.pdf" download="Salman_Saleh_CV.pdf" target="_blank" rel="noopener" style="min-height:38px">Download CV</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -165,7 +165,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="stats">
    <div><b class="grad">50+</b><span>Freelance clients</span></div>
    <div><b class="grad">1 yr</b><span>Freelancing</span></div>
-   <div><b class="grad">10</b><span>Featured projects</span></div>
+   <div><b class="grad">11</b><span>Featured projects</span></div>
    <div><b class="grad">2</b><span>Universities, one dual degree</span></div>
   </div>
  </div>
@@ -185,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
    <div class="ti"><div class="k">education</div><h3>BSc (Hons) Information Technology, Information System Security</h3><p>Asia Pacific University (APU), Malaysia. Dual degree with De Montfort University (DMU), United Kingdom.</p></div>
    <div class="ti"><div class="k">freelance, 1 year</div><h3>Freelance web developer</h3><p>Web design, HTML, CSS, JavaScript, Python and databases for 50+ clients, including the CSS styling for Manafiz Sweets, an online store in Dammam.</p></div>
    <div class="ti"><div class="k">final year project</div><h3>ML-Based Web Attack Detection System</h3><p>Flask, machine learning and an SQL log dashboard.</p></div>
-   <div class="ti"><div class="k">in progress</div><h3>eCPPT certification</h3><p>Preparing for INE Security's Certified Professional Penetration Tester exam.</p></div>
+   <div class="ti"><div class="k">in progress</div><h3>eCPPT certification</h3><p>Preparing for INE Security's Certified Professional Penetration Tester exam, training in Active Directory attacks, exploitation and privilege escalation.</p></div>
   </div>
  </div>
 </div></section>
@@ -282,6 +282,9 @@ const projects=[
  {t:"Penetration Testing: Metasploitable 2 and DVWA",f:"pentest.md",k:"security assessment",c:["Security"],
   d:["Scanned and exploited deliberately vulnerable targets in a lab.","Reported each finding with its risk and the fix needed."],
   s:["Kali Linux","Nmap","Nessus","Nikto","Metasploit"]},
+ {t:"eCPPT Training: Active Directory and Network Pentesting",f:"ecppt-labs.md",k:"training, exam in preparation",c:["Security"],
+  d:["Active Directory: domain enumeration, finding weak or empty passwords, AS-REP roasting, Pass-the-Hash and Pass-the-Ticket lateral movement, and escalating to Domain Admin.","Initial access: username enumeration, password spraying and brute force against remote services.","Web apps: SQL injection, XSS, command injection, login brute force and exploiting outdated components.","Post-exploitation: privilege escalation, dumping and cracking password hashes, finding stored credentials, and basic buffer overflow exploits."],
+  s:["BloodHound","PowerView","Impacket","NetExec","Kerbrute","Mimikatz","Hashcat","Burp Suite","sqlmap","Metasploit"]},
  {t:"AWS Migration with High Availability",f:"aws-ha.yaml",k:"cloud infrastructure",c:["Cloud"],
   d:["Designed a highly available AWS setup for migrating an application.","Load balancing, auto scaling across availability zones, a managed database and monitoring."],
   s:["EC2","ALB","Auto Scaling","RDS","CloudWatch"]},
@@ -337,6 +340,9 @@ const skills=[
  ["cloud_aws",["EC2","Elastic Beanstalk","RDS","Lambda","S3","API Gateway","EventBridge","SQS","SNS","CloudWatch","Auto Scaling","ALB"]],
  ["databases",["MySQL","PostgreSQL","SQL Server (auditing, triggers, stored procedures)"]],
  ["pentest",["Kali Linux","Metasploit","Nmap","Nessus","Nikto","Gobuster","Hydra","John the Ripper"]],
+ ["active_directory",["AD enumeration","AS-REP roasting","Pass-the-Hash","Pass-the-Ticket","Lateral movement","Domain Admin escalation"]],
+ ["exploitation",["Password spraying","SQLi, XSS, command injection","Windows and Linux privilege escalation","Hash dumping and cracking","Buffer overflow basics"]],
+ ["ecppt_lab_tools",["BloodHound","PowerView","Impacket","NetExec","Kerbrute","Mimikatz","Rubeus","Hashcat","Burp Suite","sqlmap"]],
  ["network_wireless",["Cisco Packet Tracer","VLANs","VPNs","IDS/IPS","hostapd","802.11w PMF","WPA2/WPA3"]],
  ["forensics_tools",["FTK Imager","Autopsy","Volatility3","Ekahau","Adobe XD"]],
  ["project_mgmt",["WBS","Scheduling","RACI","Risk and issue logs","Change control"]]
